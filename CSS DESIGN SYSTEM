@@ -1,0 +1,310 @@
+You are building a UI using the AI Rudder design system. Apply every token and rule below exactly as specified.
+
+/* ============================================================
+   AI RUDDER DESIGN SYSTEM — CSS TOKENS
+   ============================================================ */
+
+: root {
+  /* --- Fonts --- */
+  --font-title: 'Open Sans', sans-serif;
+  --font-body:  'Montserrat', sans-serif;
+
+  /* --- Primary Palette --- */
+  --color-navy:        #075293;   /* hero backgrounds, dark panels */
+  --color-teal:        #46cac0;   /* primary accent, CTAs, icons, dividers */
+  --color-white:       #ffffff;   /* text on dark, card surfaces */
+  --color-teal-light:  #e7f3f2;   /* card bg tints, hover fills */
+  --color-blue-light:  #e7f3fc;   /* secondary tint, info surfaces */
+  --color-gray-light:  #f3f3f1;   /* page/slide background, table stripes */
+
+  /* --- Secondary Palette --- */
+  --color-charcoal:    #1c2b39;   /* body text on light bg */
+  --color-gray-mid:    #8a9bac;   /* labels, captions, secondary text */
+  --color-teal-soft:   #7dd9d4;   /* secondary interactive states */
+  --color-orange:      #f5833a;   /* warnings, occasional CTA highlight */
+
+  /* --- Semantic --- */
+  --color-success:     #1d9e75;
+  --color-warning:     #f5a623;
+  --color-danger:      #e24b4a;
+
+  /* --- Border --- */
+  --color-border:      #d9e3ec;
+  --color-border-teal: #46cac0;
+
+  /* --- Radius --- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 99px;
+
+  /* --- Spacing (4px base) --- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* --- Transitions --- */
+  --transition: 200ms ease-in-out;
+}
+
+/* ============================================================
+   GOOGLE FONTS IMPORT
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================
+   Rule: Open Sans = titles/numbers/headers (dominant)
+         Montserrat = body/labels/captions (subordinate)
+   Never use Open Sans for body paragraphs.
+   Never use Montserrat for primary headings or KPI numbers.
+   Sentence case always — no ALL CAPS, no Title Case.
+*/
+
+.t-hero {
+  font-family: var(--font-title);
+  font-size: 44px; font-weight: 800;
+  color: var(--color-white);
+  line-height: 1.15; letter-spacing: -0.01em;
+}
+.t-section {
+  font-family: var(--font-title);
+  font-size: 32px; font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.2; letter-spacing: -0.01em;
+}
+.t-slide-title {
+  font-family: var(--font-title);
+  font-size: 22px; font-weight: 600;
+  color: var(--color-teal);
+  line-height: 1.2; letter-spacing: -0.01em;
+}
+.t-kpi {
+  font-family: var(--font-title);
+  font-size: 60px; font-weight: 700;
+  color: var(--color-teal);
+  line-height: 1;
+}
+.t-subheading {
+  font-family: var(--font-body);
+  font-size: 17px; font-weight: 600;
+  color: var(--color-charcoal);
+  line-height: 1.4;
+}
+.t-body {
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 400;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+.t-caption {
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 500;
+  color: var(--color-gray-mid);
+  line-height: 1.5;
+}
+.t-kpi-label {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 400;
+  color: var(--color-gray-mid);
+}
+.t-btn {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600;
+}
+.t-table-header {
+  font-family: var(--font-title);
+  font-size: 13px; font-weight: 600;
+  color: var(--color-white);
+}
+.t-table-cell {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 400;
+  color: var(--color-charcoal);
+}
+
+/* ============================================================
+   LAYOUT PATTERNS
+   ============================================================ */
+
+/* Hero slide */
+.layout-hero {
+  background: var(--color-navy);
+  padding: var(--space-12) var(--space-12);
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* Two-column */
+.layout-two-col {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+/* Stats row */
+.layout-stats-row {
+  display: flex; gap: var(--space-3); flex-wrap: wrap;
+}
+/* Feature grid */
+.layout-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+
+/* Card */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  transition: border-color var(--transition);
+}
+.card:hover { border-color: var(--color-teal); }
+.card-title {
+  font-family: var(--font-title);
+  font-size: 15px; font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-2);
+}
+.card-body {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 400;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+
+/* KPI card */
+.kpi-card {
+  background: var(--color-teal-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-6) var(--space-8);
+  text-align: center;
+  flex: 1;
+}
+.kpi-number {
+  font-family: var(--font-title);
+  font-size: 56px; font-weight: 700;
+  color: var(--color-teal);
+  line-height: 1;
+}
+.kpi-label {
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 400;
+  color: var(--color-gray-mid);
+  margin-top: var(--space-2);
+}
+
+/* Buttons */
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600;
+  background: var(--color-teal);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-outline {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600;
+  background: var(--color-white);
+  color: var(--color-teal);
+  border: 1.5px solid var(--color-teal);
+  border-radius: var(--radius-md);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-outline:hover { background: var(--color-teal-light); }
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600;
+  background: none; border: none;
+  color: var(--color-teal);
+  cursor: pointer; padding: 10px 4px;
+  text-decoration: none;
+}
+.btn-ghost:hover { text-decoration: underline; }
+
+/* Badge / pill */
+.badge {
+  display: inline-block;
+  background: var(--color-teal-light);
+  color: #0a6b62;
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 500;
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+}
+
+/* Dividers */
+.divider-teal {
+  border: none;
+  border-top: 1px solid var(--color-teal);
+  margin: var(--space-3) 0;
+}
+.divider-subtle {
+  border: none;
+  border-top: 0.5px solid var(--color-border);
+  margin: var(--space-4) 0;
+}
+
+/* Table */
+.table-airudder {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.table-airudder thead tr {
+  background: var(--color-teal);
+}
+.table-airudder thead th {
+  font-family: var(--font-title);
+  font-size: 13px; font-weight: 600;
+  color: var(--color-white);
+  padding: 10px 16px;
+  text-align: left;
+}
+.table-airudder tbody tr:nth-child(even) {
+  background: var(--color-gray-light);
+}
+.table-airudder tbody td {
+  padding: 10px 16px;
+  color: var(--color-charcoal);
+  border-bottom: 1px solid var(--color-border);
+}
+.table-airudder tbody td:first-child { font-weight: 600; }
+
+/* ============================================================
+   DESIGN RULES (enforce these in all output)
+   ============================================================
+   1. Open Sans = titles, KPIs, table headers. Never for body.
+   2. Montserrat = body, labels, captions, buttons. Never for headings.
+   3. Primary accent is --color-teal (#46cac0). Lead with it.
+   4. Dark hero panels use --color-navy (#075293).
+   5. Light surfaces use --color-teal-light (#e7f3f2) or --color-gray-light (#f3f3f1).
+   6. No drop shadows. No gradients as primary fills. Flat design.
+   7. No red/orange as primary colors — reserved for warnings.
+   8. Slide structure: dark hero → light content → dark closer.
+   9. Spacing uses 4px base unit multiples only.
+  10. Border-radius default: 8px (--radius-md). Pills: 99px.
+*/
